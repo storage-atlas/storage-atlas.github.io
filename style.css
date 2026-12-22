@@ -1,0 +1,82 @@
+/* Storage Atlas site. Colours come from the app's own ring map on a cool chart-paper ground. */
+:root {
+  --paper: #f1f5f3; --ink: #13262f; --sea: #1e5c68; --deep: #0f2a33;
+  --coral: #e0715b; --sand: #ecb45f; --moss: #74b383; --violet: #9c8fd6; --mist: #a9c4c9; --fog: #cfd8d6;
+  --soft: #51666e; --rule: #d3ddda;
+  --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 var(--body); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--sea); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid var(--sand); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--round); line-height: 1.08; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+p, ul, dl { margin: 0; }
+ul { padding-left: 1.1em; }
+li + li { margin-top: 0.45em; }
+
+.top, .foot, main > section, main.text { width: min(72rem, 100% - 3rem); margin-inline: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font: 700 1.15rem var(--round); color: var(--ink); text-decoration: none; }
+nav a, .foot a { margin-left: 1.5rem; color: var(--ink); }
+.foot { display: flex; flex-wrap: wrap; gap: 0.5rem 0; padding: 3rem 0; color: var(--soft); border-top: 1px solid var(--rule); margin-top: 5rem; }
+.foot a:first-child { margin-left: 0; font-weight: 600; }
+.foot span { margin-left: auto; }
+
+.hero { padding-top: clamp(2rem, 7vw, 5.5rem); }
+.hero h1 { font-size: clamp(2.9rem, 9.5vw, 7.25rem); font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; max-width: 11ch; }
+.lead { font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.45; max-width: 38rem; margin-top: 1.75rem; }
+.status { margin-top: 1.5rem; color: var(--soft); max-width: 40rem; }
+.soon { display: inline-block; margin-right: 0.75rem; padding: 0.5rem 1rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 1rem var(--round); }
+.shot { filter: drop-shadow(0 1.5rem 2.5rem rgb(19 38 47 / 0.22)); }
+.hero .shot { margin-top: clamp(2rem, 5vw, 4rem); }
+
+main > section + section { margin-top: clamp(4.5rem, 10vw, 8.5rem); }
+.words > * + * { margin-top: 1.1rem; }
+.words { max-width: 34rem; }
+
+.answer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; }
+.legend { margin: 0; }
+.bar { display: flex; height: 2.75rem; border-radius: 0.6rem; overflow: hidden; gap: 2px; }
+.legend dl { margin-top: 1.5rem; }
+.legend dl > div { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+.legend dt { font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+.legend dt i { width: 0.8rem; height: 0.8rem; border-radius: 50%; flex: none; }
+.legend dd { margin: 0; font-variant-numeric: tabular-nums; }
+.legend .note { grid-column: 1 / -1; color: var(--soft); font-size: 0.95rem; padding-left: 1.4rem; }
+figcaption { margin-top: 1rem; color: var(--soft); font-size: 0.95rem; }
+
+main > section.dark { width: 100%; background: var(--deep); color: #e7efed; padding: clamp(3.5rem, 8vw, 6.5rem) max(1.5rem, (100% - 72rem) / 2); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
+.dark .shot { filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.5)); }
+.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: center; }
+
+.columns { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; border-top: 2px solid var(--ink); }
+.columns > div { padding: 1.75rem 2rem 0 0; }
+.columns > .paid { padding-left: 2rem; border-left: 1px solid var(--rule); }
+.columns ul { list-style: none; padding: 0; margin-top: 1rem; }
+.columns li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.columns p { margin-top: 1rem; color: var(--soft); font-size: 0.95rem; }
+
+.never dl { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.never dt { font: 700 1.25rem var(--round); }
+.never dd { margin: 0.5rem 0 0; color: var(--soft); }
+.never .status { margin-top: 3rem; }
+
+main.text { max-width: 44rem; padding-top: 3rem; }
+main.text h1 { font-size: clamp(2rem, 5vw, 3rem); }
+main.text h2 { font-size: 1.35rem; margin-top: 2.5rem; }
+main.text p, main.text ul { margin-top: 0.9rem; }
+code { font-size: 0.9em; overflow-wrap: anywhere; }
+
+@media (max-width: 52rem) {
+  .answer, .split, main > section.dark, .columns, .never dl { grid-template-columns: 1fr; }
+  .split .shot { order: 2; }
+  .columns > .paid { padding-left: 0; border-left: 0; }
+  .columns > div { padding-right: 0; }
+  nav a { margin-left: 1rem; }
+  .foot span { margin-left: 0; width: 100%; }
+}
