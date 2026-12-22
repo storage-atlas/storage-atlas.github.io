@@ -82,7 +82,7 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
 
 @media (max-width: 52rem) {
   .answer, .split, main > section.dark, .columns, .never dl { grid-template-columns: 1fr; }
-  .split .shot { order: 2; }
+  .split picture { order: 2; }
   .columns > .paid { padding-left: 0; border-left: 0; }
   .columns > div { padding-right: 0; }
   nav a { margin-left: 1rem; }
