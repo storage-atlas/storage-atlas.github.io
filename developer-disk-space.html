@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a developer&#x27;s Mac fills up, and what is safe to clear</title>
+<meta name="description" content="If you write software on your Mac, a large part of your disk is probably build output, package caches and old simulators. Most of it can be made again. Thi">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">Storage Atlas</a>
+<nav><a href="./#guides">Guides</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></nav></header>
+<main class="text">
+<h1>Why a developer's Mac fills up, and what is safe to clear</h1>
+<p>If you write software on your Mac, a large part of your disk is probably build output, package caches and old simulators. Most of it can be made again. This guide lists the usual places, what each one is, and what happens if you remove it.</p>
+<h2>Xcode</h2>
+<ul><li><code>~/Library/Developer/Xcode/DerivedData</code> holds build products and indexes. You can remove it. The next build takes longer, because Xcode makes it again.</li><li><code>~/Library/Developer/Xcode/iOS DeviceSupport</code> holds debug symbols copied from each device and iOS version you connected. Xcode copies them again the next time that device connects.</li><li><code>~/Library/Developer/CoreSimulator</code> holds simulators and their data. Run <code>xcrun simctl delete unavailable</code> to remove simulators that your current Xcode can no longer use.</li><li><code>~/Library/Developer/Xcode/Archives</code> holds the builds you archived. Keep the archives of versions you released: you need them to read crash reports from those versions.</li></ul>
+<h2>JavaScript</h2>
+<ul><li><code>node_modules</code> folders hold a project's dependencies. You can remove one in a project you are not working on. <code>npm install</code>, <code>yarn</code> or <code>pnpm install</code> brings it back.</li><li>The npm cache is in <code>~/.npm</code>. Clear it with <code>npm cache clean --force</code>. Packages download again when needed.</li><li>pnpm keeps one shared store. Run <code>pnpm store prune</code> to remove packages that no project uses.</li></ul>
+<p>Be careful with a <code>node_modules</code> folder that is not in one of your projects. Apps and editor extensions ship their own copies, and removing those breaks them.</p>
+<h2>Other build tools</h2>
+<ul><li>Gradle keeps downloads and build caches in <code>~/.gradle/caches</code>. They are downloaded or built again on the next build.</li><li>Many command-line tools keep caches in <code>~/.cache</code>. Each tool recreates what it needs.</li><li>Homebrew keeps old versions and downloads. Run <code>brew cleanup</code> to remove them.</li></ul>
+<h2>Docker</h2>
+<p>Images, stopped containers and build cache add up quickly. Run <code>docker system df</code> to see how much each part takes. <code>docker system prune</code> removes stopped containers, unused networks, dangling images and build cache. Read its warning before you confirm, because it does not go to the Trash.</p>
+<h2>A few rules that prevent accidents</h2>
+<ul><li>Remove caches and build output, not source. If a folder is under version control, check that your work is pushed first.</li><li>Quit Xcode and other tools before you remove their folders.</li><li>Prefer the tool's own cleanup command when it has one. It knows what is still in use.</li></ul>
+<h2>How Storage Atlas helps</h2>
+<p>Storage Atlas scans your Mac and groups these places for you: Xcode build products, device support files, simulator caches, app caches, the npm cache, Gradle caches, tool caches, pnpm stores, <code>node_modules</code> folders in your projects, and installers in Downloads. Each group shows its size and what happens if you remove it.</p>
+<p>It leaves out <code>node_modules</code> folders that belong to apps, and it does not touch Docker, Homebrew or Xcode archives. Items go to the Trash only after you review them, and you can put them back in the same session.</p>
+<p>Scanning is free. The cleanup groups and Move to Trash need a one-time purchase, with a free 1-day trial. <a href="https://storage-atlas.github.io/">See Storage Atlas</a>.</p>
+</main>
+<footer class="foot"><a href="./">Storage Atlas</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></footer>
+</body>
+</html>

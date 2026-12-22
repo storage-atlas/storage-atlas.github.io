@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is System Data on a Mac, and why is it so big?</title>
+<meta name="description" content="Open System Settings &gt; General &gt; Storage and you may see a grey bar called System Data that takes 50, 100 or even 200 GB. macOS does not say what is in it.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">Storage Atlas</a>
+<nav><a href="./#guides">Guides</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></nav></header>
+<main class="text">
+<h1>What is System Data on a Mac, and why is it so big?</h1>
+<p>Open System Settings &gt; General &gt; Storage and you may see a grey bar called System Data that takes 50, 100 or even 200 GB. macOS does not say what is in it. This guide explains what it usually holds and what you can do about it.</p>
+<h2>What System Data is</h2>
+<p>System Data is the "everything else" category. macOS sorts your disk into Applications, Documents, Photos and a few more. Whatever fits none of them lands in System Data.</p>
+<p>That usually means:</p>
+<ul><li>caches that apps and macOS keep to work faster</li><li>data that apps store for themselves, such as settings, databases and downloads</li><li>local Time Machine snapshots</li><li>memory files that macOS writes when it runs low on memory</li><li>logs, and leftovers from system updates</li><li>iPhone and iPad backups</li></ul>
+<p>So a large System Data figure is often not the system at all. It is mostly things your apps keep.</p>
+<h2>Why the number jumps around</h2>
+<p>Part of System Data is space that macOS frees by itself. Local Time Machine snapshots are the best example. macOS keeps them for about a day and removes them when it needs the space. Until then they count as used.</p>
+<p>This is why the figure can drop by tens of gigabytes after a restart or a day later, without you doing anything.</p>
+<h2>What you can safely do</h2>
+<p>Start with the steps that cannot hurt:</p>
+<ul><li>Restart your Mac. This clears memory files and many temporary files.</li><li>Empty the Trash. Files in the Trash still take space.</li><li>In Finder, connect your iPhone, click it in the sidebar and choose Manage Backups. Old device backups can take many gigabytes.</li><li>Check your Downloads folder for installers you have already used.</li></ul>
+<p>Then look at what apps keep. Most of it is in the Library folder inside your home folder, mainly in <code>Library/Caches</code> and <code>Library/Application Support</code>. Caches are made again when an app needs them, so they are the low-risk part. Quit the app first. Data in Application Support is different: it can hold your messages, mailboxes or settings, so look before you remove anything.</p>
+<p>To see local snapshots, open Disk Utility, select your data volume and choose View &gt; Show APFS Snapshots. You rarely need to delete them, because macOS removes them when space runs short.</p>
+<h2>What you should leave alone</h2>
+<p>Do not delete things inside the System folder or the top-level Library folder. Do not remove files only because a cleaner app marked them as junk. If you don't know what something is, leave it.</p>
+<h2>How Storage Atlas helps</h2>
+<p>Storage Atlas is a Mac app that answers this question after one scan. It splits your disk into plain parts:</p>
+<ul><li>Your files</li><li>Apps</li><li>App data, which is most of what macOS counts as System Data</li><li>macOS itself</li><li>space macOS can free by itself</li><li>space the scan can't see</li></ul>
+<p>It says so when it can't see part of the disk. The App Store version can't read some system areas, so it shows that part as one figure and does not guess what is inside.</p>
+<p>Scanning and this answer are free. Finding the largest, forgotten and duplicate files and moving them to the Trash needs a one-time purchase. <a href="https://storage-atlas.github.io/">See Storage Atlas</a>.</p>
+</main>
+<footer class="foot"><a href="./">Storage Atlas</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></footer>
+</body>
+</html>

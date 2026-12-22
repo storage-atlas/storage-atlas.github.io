@@ -82,3 +82,9 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
 }
 
 .film video { width: 100%; height: auto; display: block; border-radius: 0.9rem; border: 1px solid var(--rule); background: var(--paper); }
+
+.guides ul { list-style: none; padding: 0; margin-top: 1.5rem; border-top: 2px solid var(--ink); }
+.guides li { margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--rule); font: 600 1.2rem var(--round); }
+.guides a { text-decoration: none; }
+.guides a:hover { text-decoration: underline; }
+main.text li + li { margin-top: 0.5em; }
