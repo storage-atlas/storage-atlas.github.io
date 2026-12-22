@@ -2,9 +2,17 @@
 :root {
   --paper: #f1f5f3; --ink: #13262f; --sea: #1e5c68; --deep: #0f2a33;
   --coral: #e0715b; --sand: #ecb45f; --moss: #74b383; --violet: #9c8fd6; --mist: #a9c4c9; --fog: #cfd8d6;
-  --soft: #51666e; --rule: #d3ddda;
+  --soft: #51666e; --rule: #d3ddda; --band: #0f2a33; --band-ink: #e7efed; --shade: rgb(19 38 47 / 0.22);
+  color-scheme: light dark;
   --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* The dark skin follows the system setting. The ring colours stay; ground, ink and links turn. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1b21; --ink: #e7efed; --sea: #7cc6d1; --soft: #9db1b6; --rule: #25393f;
+    --mist: #6f9299; --fog: #56676b; --band: #16303a; --shade: rgb(0 0 0 / 0.55);
+  }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -32,7 +40,7 @@ nav a, .foot a { margin-left: 1.5rem; color: var(--ink); }
 .lead { font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.45; max-width: 38rem; margin-top: 1.75rem; }
 .status { margin-top: 1.5rem; color: var(--soft); max-width: 40rem; }
 .soon { display: inline-block; margin-right: 0.75rem; padding: 0.5rem 1rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 1rem var(--round); }
-.shot { filter: drop-shadow(0 1.5rem 2.5rem rgb(19 38 47 / 0.22)); }
+.shot { filter: drop-shadow(0 1.5rem 2.5rem var(--shade)); }
 .hero .shot { margin-top: clamp(2rem, 5vw, 4rem); }
 
 main > section + section { margin-top: clamp(4.5rem, 10vw, 8.5rem); }
@@ -50,7 +58,7 @@ main > section + section { margin-top: clamp(4.5rem, 10vw, 8.5rem); }
 .legend .note { grid-column: 1 / -1; color: var(--soft); font-size: 0.95rem; padding-left: 1.4rem; }
 figcaption { margin-top: 1rem; color: var(--soft); font-size: 0.95rem; }
 
-main > section.dark { width: 100%; background: var(--deep); color: #e7efed; padding: clamp(3.5rem, 8vw, 6.5rem) max(1.5rem, (100% - 72rem) / 2); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
+main > section.dark { width: 100%; background: var(--band); color: var(--band-ink); padding: clamp(3.5rem, 8vw, 6.5rem) max(1.5rem, (100% - 72rem) / 2); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
 .dark .shot { filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.5)); }
 .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: center; }
 
