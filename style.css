@@ -80,3 +80,5 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
   nav a { margin-left: 1rem; }
   .foot span { margin-left: 0; width: 100%; }
 }
+
+.film video { width: 100%; height: auto; display: block; border-radius: 0.9rem; border: 1px solid var(--rule); background: var(--paper); }
